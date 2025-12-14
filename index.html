@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spanish Dopamine Quiz</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+    rel="stylesheet">
   <style>
     /* 多巴胺風格配色與樣式 */
     :root {
@@ -22,7 +25,7 @@
     }
 
     body {
-      font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
       background: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
       min-height: 100vh;
       margin: 0;
@@ -43,99 +46,111 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      transition: all 0.3s ease;
     }
 
     h1,
     h2 {
       color: var(--primary);
       margin-bottom: 20px;
+      font-weight: 800;
     }
 
-    /* 按鈕樣式 */
-    .btn {
-      background-color: var(--secondary);
-      color: var(--dark);
-      border: none;
-      padding: 12px 25px;
-      font-size: 1.1rem;
-      border-radius: 50px;
-      cursor: pointer;
-      margin: 10px;
-      font-weight: bold;
-      box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
+    /* 範圍選擇區塊樣式修正 */
+    .category-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0;
     }
 
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0, 255, 255, 0.6);
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: white;
-      box-shadow: 0 5px 15px rgba(255, 0, 255, 0.4);
-    }
-
-    .btn-restart {
-      background-color: var(--accent);
-      color: var(--dark);
-    }
-
-    /* 輸入框樣式 */
-    input[type="text"],
-    input[type="number"] {
-      padding: 12px;
-      border-radius: 15px;
-      border: 2px solid #ddd;
-      font-size: 1rem;
-      width: 80%;
-      margin: 10px 0;
-      text-align: center;
-      transition: border-color 0.3s;
-    }
-
-    input[type="text"]:focus,
-    input[type="number"]:focus {
-      border-color: var(--primary);
-      outline: none;
-    }
-
-    /* 選單樣式 */
     .category-list {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin: 20px 0;
+      width: 100%;
     }
 
+    /* 隱藏預設 checkbox，改用好看的按鈕樣式 */
     .category-item {
-      display: flex;
-      align-items: center;
+      position: relative;
+    }
+
+    .category-item input[type="checkbox"] {
+      display: none;
+      /* 隱藏原本的框框 */
+    }
+
+    .category-item span {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 50px;
       background: #f0f0f0;
-      padding: 8px 15px;
-      border-radius: 20px;
+      color: #888;
+      font-weight: bold;
       cursor: pointer;
-      user-select: none;
-      transition: background 0.3s;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 0 #ddd;
+      border: 2px solid #ddd;
     }
 
-    .category-item input {
-      margin-right: 8px;
-      width: auto;
+    /* 選取時的樣式 */
+    .category-item input[type="checkbox"]:checked+span {
+      background: var(--secondary);
+      color: var(--dark);
+      box-shadow: 0 4px 0 #00ced1;
+      border-color: #00ced1;
+      transform: translateY(-2px);
     }
 
-    .category-item:hover {
-      background: #e0e0e0;
+    .category-item input[type="checkbox"]:active+span {
+      transform: translateY(2px);
+      box-shadow: none;
     }
 
-    /* 測驗區塊 */
+    /* 全選按鈕特別樣式 */
+    .select-all-btn span {
+      background: var(--accent);
+      color: var(--dark);
+      box-shadow: 0 4px 0 #e6e600;
+      border-color: #e6e600;
+    }
+
+    /* 輸入框與按鈕 */
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(255, 0, 255, 0.4);
+      transition: transform 0.2s;
+      width: 80%;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      border-radius: 15px;
+      border: 2px solid #ddd;
+      font-size: 1.2rem;
+      width: 100px;
+      text-align: center;
+    }
+
+    /* 測驗區樣式 */
     .question-text {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       line-height: 1.8;
-      margin-bottom: 25px;
+      margin: 30px 0;
       font-weight: 500;
     }
 
@@ -143,11 +158,11 @@
       border: none;
       border-bottom: 3px solid var(--primary);
       background: transparent;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       color: var(--primary);
-      width: 120px;
+      width: 140px;
       text-align: center;
-      padding: 0 5px;
+      font-weight: bold;
     }
 
     .blank-input:focus {
@@ -155,20 +170,11 @@
       border-bottom-color: var(--secondary);
     }
 
-    /* 回饋動畫 */
     .feedback {
-      margin-top: 20px;
-      font-weight: bold;
       font-size: 1.2rem;
+      margin: 15px 0;
       min-height: 30px;
-    }
-
-    .correct {
-      color: var(--success);
-    }
-
-    .wrong {
-      color: var(--error);
+      font-weight: bold;
     }
 
     .explanation-box {
@@ -176,12 +182,11 @@
       padding: 15px;
       border-radius: 15px;
       margin-top: 15px;
-      display: none;
       text-align: left;
       border-left: 5px solid var(--success);
+      display: none;
     }
 
-    /* 隱藏/顯示控制 */
     .hidden {
       display: none !important;
     }
@@ -195,154 +200,200 @@
       <h1>🇪🇸 西班牙語測驗</h1>
       <p>選擇你要練習的範圍：</p>
 
-      <div style="margin-bottom: 10px;">
-        <label class="category-item" style="display:inline-flex; background:var(--accent);">
-          <input type="checkbox" id="select-all"> <strong>全選 / 清除</strong>
+      <div class="category-wrapper">
+        <label class="category-item select-all-btn">
+          <input type="checkbox" id="select-all" checked>
+          <span>✅ 全選 / 清除</span>
         </label>
+
+        <div id="category-container" class="category-list">
+          <p style="color:#aaa; font-size:0.9rem;">(讀取題目資料中...如果沒出現按鈕代表資料有誤)</p>
+        </div>
       </div>
 
-      <div id="category-container" class="category-list">
-      </div>
-
-      <p>題目數量：</p>
+      <p style="margin-top:20px;">題目數量：</p>
       <input type="number" id="question-count" value="10" min="1" max="50">
       <br>
-      <button class="btn btn-primary" onclick="startQuiz()">開始測驗 (Start)</button>
+      <button class="btn" onclick="startQuiz()">開始測驗 (Start)</button>
     </div>
 
     <div id="quiz-screen" class="hidden">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px; color:#888;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:#888;">
         <span id="progress-text">Question 1/10</span>
         <span id="score-text">Score: 0</span>
       </div>
 
-      <div id="question-container" class="question-text">
-      </div>
-
+      <div id="question-container" class="question-text"></div>
       <div id="feedback-area" class="feedback"></div>
-
       <div id="explanation-area" class="explanation-box"></div>
 
       <div style="margin-top: 20px;">
-        <button id="submit-btn" class="btn btn-primary" onclick="checkAnswer()">送出答案</button>
-        <button id="next-btn" class="btn hidden" onclick="nextQuestion()">下一題</button>
-        <button id="try-again-btn" class="btn hidden" style="background:#ff7675; color:white;"
+        <button id="submit-btn" class="btn" onclick="checkAnswer()">送出答案</button>
+        <button id="next-btn" class="btn hidden" style="background:var(--success);"
+          onclick="nextQuestion()">下一題</button>
+        <button id="try-again-btn" class="btn hidden" style="background:var(--error);"
           onclick="resetInput()">再試一次</button>
       </div>
     </div>
 
     <div id="end-screen" class="hidden">
       <h1>測驗結束! 🎉</h1>
-      <h2 id="final-score">得分: 8/10</h2>
-      <p id="final-message">做得太棒了！</p>
-      <button class="btn btn-restart" onclick="location.reload()">重新開始</button>
+      <h2 id="final-score"></h2>
+      <p id="final-message"></p>
+      <button class="btn" style="background:var(--accent); color:var(--dark);" onclick="location.reload()">重新開始</button>
     </div>
   </div>
 
   <script>
     // ==========================================
-    // 🔴 請把你的 JSON 資料貼在這裡 (取代下面這個空陣列)
+    // 🔴 請把你的 JSON 資料貼在下面 (在 [ 與 ] 中間)
     // ==========================================
     const questions = [
-      "{""id"": 2, ""category"": ""未來式"", ""question"": ""_____ el viernes que viene, habré leído este libro.
-        (到下週五，我將讀完這本書。)"", ""answer"": ""Para"", ""explanation"": ""加上介系詞 Para 來表達「期限 / 截止時間」。""}, "
-    "{""id"": 3, ""category"": ""未來式"", ""question"": ""'Cuando lleguemos a casa, ______ llovido.' 
-      (當我們到家時，可能已經下過雨了。)"", ""answer"": ""habrá"", ""explanation"": ""(Cuando lleguemos)： 雖然是虛擬式，但用來描述未來動作非常正確！Llover(下雨) 是一個無人稱動詞，它永遠只能使用第三人稱單數(él / ella / usted) 變位habrá。""}, "
-    "{""id"": 4, ""category"": ""未來式"", ""question"": ""Cuando ______ esta clase, habré aprendido tres reglas nuevas.
-      (到我上完這堂課時，我將學會三個新的語法規則。)
-      (提示：terminar esta clase / aprender tres reglas nuevas)"", ""answer"": ""termine"", ""explanation"": ""動詞「結束」在 cuando 之後，需要用虛擬式。語法總結：
-    1.Cuando + 虛擬式(termine)：用來指涉未來即將發生的動作(When I finish this class...)。
-    2.未來完成式(habré aprendido)：完美表達了「到那個未來時間點，學習動作將已經完成」的概念。""}, "
-    "{""id"": 5, ""category"": ""未來式"", ""question"": ""¿Todavía no ______ ______ mi paquete?
-「（你覺得）他們（ellos）可能還沒收到我的包裹嗎？」
-    (提示：recibir mi paquete / todavía no)
-    (同樣使用未來完成式表達對過去事件的疑問與推測)"", ""answer"": ""habrán recibido"", ""explanation"": ""使用未來完成式表達對過去事件的疑問與推測。
-使用 habrán（第三人稱複數）來推測他們是否在過去已經完成了「收到」這個動作。這是非常地道的西班牙語用法。""}, "
-    "{""id"": 6, ""category"": ""未來式"", ""question"": ""Para el fin de este mes, no _____ ______ esta difícil tarea.
-「到這個月底，我不會完成這項艱鉅的任務。」
-    (提示：Para el fin de este mes / no / terminar esta difícil tarea) "", ""answer"": ""habré terminado"", ""explanation"": ""使用 Para 設立截止日期，並且正確使用 no habré terminado 表達「屆時將不會完成」的否定未來完成動作。""}, "
-    "{""id"": 7, ""category"": ""未來式"", ""question"": ""「El día ______ sábado, ______ a todos mis amigos y familiares.
-    那天將會是星期六，我會邀請我所有的朋友和家人。」 (動詞：Ser / Invitar) "", ""answer"": ""será invitaré"", ""explanation"": ""Invitar(邀請) 動詞後面需要介系詞 a 來連接受詞(個人受詞)。
-Todos mis amigos 前面不需要介系詞，但如果要在 amigos 前面加限定詞，通常是 a todos mis amigos。""}, "
-    "{""id"": 8, ""category"": ""未來式"", ""question"": ""A las dos de la tarde, ______ ______ un discurso.
-「下午兩點鐘，我將正在發表演講。」 (提示：dar un discurso) "", ""answer"": ""estaré dando"", ""explanation"": ""未來進行式的結構是：Estar(簡單未來式變位) + 動名詞(-ando / -iendo)。""}, "
-    "{""id"": 9, ""category"": ""未來式"", ""question"": ""______ ______ mi diploma.
-「他們（ellos）可能已經忘記帶我的畢業證書了。」 (提示：olvidar / mi diploma) "", ""answer"": ""Habrán olvidado"", ""explanation"": ""使用Habrán olvidado(他們可能已經忘記了)，來表達對過去的推測。
-    名詞單複數： diploma 在西班牙語中是陽性單數名詞(el diploma)。如果只指一張證書，應為 mi diploma(單數)。""}, "
-    "{""id"": 10, ""category"": ""未來式"", ""question"": ""Voy a comer a casa de mi abuela, y ______ buen tiempo.
-「我會去我的奶奶家吃午飯。天氣應該會很好。」
-    (動詞：Ir / Hacer buen tiempo(天氣好)) (用未來式表達「猜測」) "", ""answer"": ""hará"", ""explanation"": ""你的句子： Voy a comer a la casa de mi abuela, habrá hecho buen tiempo.
-
-      修正：
-
-    前半句： 你使用了 近未來式(Voy a comer)，這在口語中表達計畫比簡單未來式(Iré a comer) 更常用，所以非常正確。
-
-    後半句： 你使用了未來完成式(habrá hecho) 來猜測「天氣好」，雖然語法正確，但用簡單未來式(hará buen tiempo) 來猜測天氣是更常見、更簡潔的道地用法。
-
-✅ 建議版本： 'Voy a comer a casa de mi abuela, y hará buen tiempo.'(註：a casa de mi abuela 比 a la casa de mi abuela 更口語化)""}, "
-    "{""id"": 11, ""category"": ""未來式"", ""question"": ""A las cuatro de la tarde, ______ ______ un partido.
-「下午四點的時候，我將正在看一場足球比賽。」
-    (動詞：Ver) "", ""answer"": ""estaré viendo"", ""explanation"": ""✅ 完美！ 'Estaré viendo' 完美地表達了在未來某一時刻，動作正在進行。""}, "
-    "{""id"": 12, ""category"": ""未來式"", ""question"": ""Para el domingo por la mañana, ______ ______ más de nueve horas.
-「到星期天早上，我將會已經睡了超過九個小時。」
-    (提示：Para el domingo por la mañana / dormir más de nueve horas) "", ""answer"": ""habré dormido"", ""explanation"": ""✅ 完美！ 使用 Para 設立未來截止時間，並且 'habré dormido' 準確表達了屆時動作已經完成。""}, "
-    "{""id"": 13, ""category"": ""未來式"", ""question"": ""El próximo mes ______ a los Alpes y ______ mis botas (de montaña).
-    下個月我會去阿爾卑斯山旅行，我會帶上我的新登山靴。」
-    (動詞：Viajar / Llevar) "", ""answer"": ""viajaré llevaré"", ""explanation"": ""地名： 阿爾卑斯山（the Alps）通常用複數 los Alpes。
-    時態一致性： 既然前半句使用了近未來式(voy a viajar)，後半句用簡單未來式(llevaré) 也是可以的，但為了更流暢，你可以使用簡單未來式來貫穿這個計畫。
-    帶東西： 登山靴是 botas de montaña 或簡稱 botas。
-¨El próximo mes viajaré a los Alpes y llevaré mis botas(de montaña).' (使用了 viajaré 來統一時態。)""},"
-    "{""id"": 14, ""category"": ""未來式"", ""question"": ""A las diez del martes, ______ ______ la montaña.
-「星期二早上十點，我將會正在爬山。」 (動詞：Subir la montaña) "", ""answer"": ""estaré subiendo"", ""explanation"": ""你的句子： A las diez del martes, habré subiendo la montaña.
-      問題： 這是結構混淆，你再次將未來完成式(habré) 和未來進行式(subiendo) 混在一起了。
-    未來進行式的結構是：Estar(簡單未來式變位) + 動名詞(-ando / -iendo)。
-✅ 正確版本： 'A las diez del martes, estaré subiendo la montaña.'""}, "
-    "{""id"": 15, ""category"": ""虛擬式"", ""question"": ""Para cuando ______, ______ ______ cientos de fotos.
-    到我回來的時候，我將已經拍了數百張照片。」
-    (提示：Para cuando vuelva / sacar cientos de fotos) "", ""answer"": ""vuelva habré sacado"", ""explanation"": ""你的句子： Para cuando vuelva, habré sacado cientos de fotos.
-✅ 完美！
-
-Para cuando vuelva(當我回來時)：vuelva 是 現在虛擬式，用來指涉未來時間，非常正確。
-habré sacado(我將已經拍好)：未來完成式使用完美，表達了動作在未來某一時間點前已經完成。
-＊解析：為什麼這裡用虛擬式？在這裡，Para cuando 是一個時間從句引導詞，相當於「到...時候」或「當...的時候」。規則：當從句指涉「未來的動作」時，需要使用虛擬式。
-句型                              翻譯                                 時態要求
-    Cuando + 虛擬式          當（未來）...的時候        虛擬式(Subjuntivo)
-Para cuando + 虛擬式.到（未來）...的時候        虛擬式(Subjuntivo)
-Vuelva 是動詞 Volver(回來) 的現在虛擬式(Presente de Subjuntivo) 變位。句子的邏輯是：'vuelva'(我回來) 是一個還沒有發生的、假設的未來動作。因為它是未來的時間點，所以用虛擬式來描述這個不確定的時間。'habré sacado'(我將已經拍好) 則是以這個未來時間點(vuelva) 為截止線的完成動作。""}"
-            
-        ];
+      {
+        "id": 2,
+        "category": "未來式",
+        "question": "_____ el viernes que viene, habré leído este libro.<br>(到下週五，我將讀完這本書。)",
+        "answer": "Para",
+        "explanation": "加上介系詞 Para 來表達「期限/截止時間」。"
+      },
+      {
+        "id": 3,
+        "category": "未來式",
+        "question": "'Cuando lleguemos a casa, ______ llovido.'<br>(當我們到家時，可能已經下過雨了。)",
+        "answer": "habrá",
+        "explanation": "(Cuando lleguemos)： 雖然是虛擬式，但用來描述未來動作非常正確！Llover (下雨) 是一個無人稱動詞，它永遠只能使用第三人稱單數 (él/ella/usted) 變位habrá。"
+      },
+      {
+        "id": 4,
+        "category": "未來式",
+        "question": "Cuando ______ esta clase, habré aprendido tres reglas nuevas.<br>(到我上完這堂課時，我將學會三個新的語法規則。)<br>(提示：terminar esta clase / aprender tres reglas nuevas)",
+        "answer": "termine",
+        "explanation": "動詞「結束」在 cuando 之後，需要用虛擬式。語法總結：<br>1.Cuando + 虛擬式 (termine)：用來指涉未來即將發生的動作 (When I finish this class...)。<br>2.未來完成式 (habré aprendido)：完美表達了「到那個未來時間點，學習動作將已經完成」的概念。"
+      },
+      {
+        "id": 5,
+        "category": "未來式",
+        "question": "¿Todavía no ______ ______ mi paquete?<br>「（你覺得）他們（ellos）可能還沒收到我的包裹嗎？」<br>(提示：recibir mi paquete / todavía no)<br>(同樣使用未來完成式表達對過去事件的疑問與推測)",
+        "answer": "habrán recibido",
+        "explanation": "使用未來完成式表達對過去事件的疑問與推測。<br>使用 habrán（第三人稱複數）來推測他們是否在過去已經完成了「收到」這個動作。這是非常地道的西班牙語用法。"
+      },
+      {
+        "id": 6,
+        "category": "未來式",
+        "question": "Para el fin de este mes, no _____ ______ esta difícil tarea.<br>「到這個月底，我不會完成這項艱鉅的任務。」<br>(提示：Para el fin de este mes / no / terminar esta difícil tarea)",
+        "answer": "habré terminado",
+        "explanation": "使用 Para 設立截止日期，並且正確使用 no habré terminado 表達「屆時將不會完成」的否定未來完成動作。"
+      },
+      {
+        "id": 7,
+        "category": "未來式",
+        "question": "「El día ______ sábado, ______ a todos mis amigos y familiares.<br>那天將會是星期六，我會邀請我所有的朋友和家人。」 (動詞：Ser / Invitar)",
+        "answer": "será invitaré",
+        "explanation": "Invitar (邀請) 動詞後面需要介系詞 a 來連接受詞 (個人受詞)。<br>Todos mis amigos 前面不需要介系詞，但如果要在 amigos 前面加限定詞，通常是 a todos mis amigos。"
+      },
+      {
+        "id": 8,
+        "category": "未來式",
+        "question": "A las dos de la tarde, ______ ______ un discurso.<br>「下午兩點鐘，我將正在發表演講。」 (提示：dar un discurso)",
+        "answer": "estaré dando",
+        "explanation": "未來進行式的結構是：Estar (簡單未來式變位) + 動名詞 (-ando/-iendo)。"
+      },
+      {
+        "id": 9,
+        "category": "未來式",
+        "question": "______ ______ mi diploma.<br>「他們（ellos）可能已經忘記帶我的畢業證書了。」 (提示：olvidar / mi diploma)",
+        "answer": "Habrán olvidado",
+        "explanation": "使用Habrán olvidado (他們可能已經忘記了)，來表達對過去的推測。<br>名詞單複數： diploma 在西班牙語中是陽性單數名詞 (el diploma)。如果只指一張證書，應為 mi diploma (單數)。"
+      },
+      {
+        "id": 10,
+        "category": "未來式",
+        "question": "Voy a comer a casa de mi abuela, y ______ buen tiempo.<br>「我會去我的奶奶家吃午飯。天氣應該會很好。」<br>(動詞：Ir / Hacer buen tiempo (天氣好)) (用未來式表達「猜測」)",
+        "answer": "hará",
+        "explanation": "你的句子： Voy a comer a la casa de mi abuela, habrá hecho buen tiempo.<br><br>修正：<br><br>前半句： 你使用了 近未來式 (Voy a comer)，這在口語中表達計畫比簡單未來式 (Iré a comer) 更常用，所以非常正確。<br><br>後半句： 你使用了未來完成式 (habrá hecho) 來猜測「天氣好」，雖然語法正確，但用簡單未來式 (hará buen tiempo) 來猜測天氣是更常見、更簡潔的道地用法。<br><br>✅ 建議版本： 'Voy a comer a casa de mi abuela, y hará buen tiempo.' (註：a casa de mi abuela 比 a la casa de mi abuela 更口語化)"
+      },
+      {
+        "id": 11,
+        "category": "未來式",
+        "question": "A las cuatro de la tarde, ______ ______ un partido.<br>「下午四點的時候，我將正在看一場足球比賽。」<br>(動詞：Ver)",
+        "answer": "estaré viendo",
+        "explanation": "✅ 完美！ 'Estaré viendo' 完美地表達了在未來某一時刻，動作正在進行。"
+      },
+      {
+        "id": 12,
+        "category": "未來式",
+        "question": "Para el domingo por la mañana, ______ ______ más de nueve horas.<br>「到星期天早上，我將會已經睡了超過九個小時。」<br>(提示：Para el domingo por la mañana / dormir más de nueve horas)",
+        "answer": "habré dormido",
+        "explanation": "✅ 完美！ 使用 Para 設立未來截止時間，並且 'habré dormido' 準確表達了屆時動作已經完成。"
+      },
+      {
+        "id": 13,
+        "category": "未來式",
+        "question": "El próximo mes ______ a los Alpes y ______ mis botas (de montaña).<br>下個月我會去阿爾卑斯山旅行，我會帶上我的新登山靴。」<br>(動詞：Viajar / Llevar)",
+        "answer": "viajaré llevaré",
+        "explanation": "地名： 阿爾卑斯山（the Alps）通常用複數 los Alpes。<br>時態一致性： 既然前半句使用了近未來式 (voy a viajar)，後半句用簡單未來式 (llevaré) 也是可以的，但為了更流暢，你可以使用簡單未來式來貫穿這個計畫。<br>帶東西： 登山靴是 botas de montaña 或簡稱 botas。<br>¨El próximo mes viajaré a los Alpes y llevaré mis botas (de montaña).' (使用了 viajaré 來統一時態。)"
+      },
+      {
+        "id": 14,
+        "category": "未來式",
+        "question": "A las diez del martes, ______ ______ la montaña.<br>「星期二早上十點，我將會正在爬山。」 (動詞：Subir la montaña)",
+        "answer": "estaré subiendo",
+        "explanation": "你的句子： A las diez del martes, habré subiendo la montaña.<br>問題： 這是結構混淆，你再次將未來完成式 (habré) 和未來進行式 (subiendo) 混在一起了。<br>未來進行式的結構是：Estar (簡單未來式變位) + 動名詞 (-ando/-iendo)。<br>✅ 正確版本： 'A las diez del martes, estaré subiendo la montaña.'"
+      },
+      {
+        "id": 15,
+        "category": "虛擬式",
+        "question": "Para cuando ______, ______ ______ cientos de fotos.<br>到我回來的時候，我將已經拍了數百張照片。」<br>(提示：Para cuando vuelva / sacar cientos de fotos)",
+        "answer": "vuelva habré sacado",
+        "explanation": "你的句子： Para cuando vuelva, habré sacado cientos de fotos.<br>✅ 完美！<br><br>Para cuando vuelva (當我回來時)：vuelva 是 現在虛擬式，用來指涉未來時間，非常正確。<br>habré sacado (我將已經拍好)：未來完成式使用完美，表達了動作在未來某一時間點前已經完成。<br>＊解析：為什麼這裡用虛擬式？在這裡，Para cuando 是一個時間從句引導詞，相當於「到...時候」或「當...的時候」。規則：當從句指涉「未來的動作」時，需要使用虛擬式。<br>句型 翻譯 時態要求<br>Cuando + 虛擬式 當（未來）...的時候 虛擬式 (Subjuntivo)<br>Para cuando + 虛擬式. 到（未來）...的時候 虛擬式 (Subjuntivo)<br>Vuelva 是動詞 Volver (回來) 的現在虛擬式 (Presente de Subjuntivo) 變位。句子的邏輯是：'vuelva' (我回來) 是一個還沒有發生的、假設的未來動作。因為它是未來的時間點，所以用虛擬式來描述這個不確定的時間。'habré sacado' (我將已經拍好) 則是以這個未來時間點 (vuelva) 為截止線的完成動作。"
+      }
+    ];
     // ==========================================
 
 
-    // 變數設定
+    // 程式邏輯開始
     let currentQuestions = [];
     let currentIndex = 0;
     let score = 0;
-    let mistakes = 0; // 記錄當前題目錯誤次數
+    let mistakes = 0;
 
-    // 初始化：產生分類選單
+    // 畫面載入後自動產生分類按鈕
     window.onload = function () {
-      const categories = [...new Set(questions.map(q => q.category))].filter(c => c);
       const container = document.getElementById('category-container');
-      const selectAll = document.getElementById('select-all');
+      // 抓取所有不重複的 category
+      const categories = [...new Set(questions.map(q => q.category))].filter(c => c);
 
+      // 如果沒有抓到分類，顯示錯誤
+      if (categories.length === 0) {
+        container.innerHTML = '<p style="color:red;">⚠️ 尚未載入題庫資料，請檢查程式碼。</p>';
+        return;
+      } else {
+        container.innerHTML = ''; // 清空讀取中訊息
+      }
+
+      // 產生按鈕
       categories.forEach(cat => {
         const label = document.createElement('label');
         label.className = 'category-item';
-        label.innerHTML = `<input type="checkbox" value="${cat}" class="cat-checkbox" checked> ${cat}`;
+        // 這裡產生 Checkbox 與顯示文字
+        label.innerHTML = `
+                    <input type="checkbox" value="${cat}" class="cat-checkbox" checked> 
+                    <span>${cat}</span>
+                `;
         container.appendChild(label);
       });
 
-      // 全選功能
+      // 全選功能邏輯
+      const selectAll = document.getElementById('select-all');
       selectAll.addEventListener('change', (e) => {
         const checkboxes = document.querySelectorAll('.cat-checkbox');
-        checkboxes.forEach(cb => cb.checked = e.target.checked);
+        checkboxes.forEach(cb => {
+          cb.checked = e.target.checked;
+        });
       });
     };
 
-    // 開始測驗
     function startQuiz() {
-      // 1. 取得選取的分類
       const checkedBoxes = document.querySelectorAll('.cat-checkbox:checked');
       const selectedCats = Array.from(checkedBoxes).map(cb => cb.value);
 
@@ -351,22 +402,20 @@ Vuelva 是動詞 Volver(回來) 的現在虛擬式(Presente de Subjuntivo) 變�
         return;
       }
 
-      // 2. 篩選題目
+      // 根據勾選的範圍篩選題目
       let pool = questions.filter(q => selectedCats.includes(q.category));
 
-      // 3. 隨機選題
-      const count = parseInt(document.getElementById('question-count').value) || 10;
-      // 隨機打亂
-      pool.sort(() => Math.random() - 0.5);
-      // 取前 N 題
-      currentQuestions = pool.slice(0, count);
-
-      if (currentQuestions.length === 0) {
-        alert("所選範圍沒有題目！");
+      if (pool.length === 0) {
+        alert("該範圍沒有題目！");
         return;
       }
 
-      // 4. 切換畫面
+      const count = parseInt(document.getElementById('question-count').value) || 10;
+      // 隨機打亂
+      pool.sort(() => Math.random() - 0.5);
+      currentQuestions = pool.slice(0, count);
+
+      // 切換到測驗畫面
       document.getElementById('start-screen').classList.add('hidden');
       document.getElementById('quiz-screen').classList.remove('hidden');
 
@@ -375,69 +424,79 @@ Vuelva 是動詞 Volver(回來) 的現在虛擬式(Presente de Subjuntivo) 變�
       loadQuestion();
     }
 
-    // 載入題目
     function loadQuestion() {
       mistakes = 0;
       const q = currentQuestions[currentIndex];
 
-      // 更新進度
-      document.getElementById('progress-text').innerText = `Question ${currentIndex + 1}/${currentQuestions.length}`;
+      document.getElementById('progress-text').innerText = `Question ${currentIndex + 1} / ${currentQuestions.length}`;
       document.getElementById('score-text').innerText = `Score: ${score}`;
 
-      // 處理題目文字，將 _____ 替換成 input
-      // 這裡假設底線是 _____ (5個下底線) 或類似
-      // 我們用正則表達式抓取連續的底線
+      // 將 _____ 替換成空格
       const displayHTML = q.question.replace(/_+/g, `<input type="text" id="user-answer" class="blank-input" autocomplete="off">`);
-
       document.getElementById('question-container').innerHTML = displayHTML;
 
-      // 重置介面
+      // 重置按鈕狀態
       document.getElementById('feedback-area').innerHTML = '';
       document.getElementById('explanation-area').style.display = 'none';
       document.getElementById('submit-btn').classList.remove('hidden');
       document.getElementById('next-btn').classList.add('hidden');
       document.getElementById('try-again-btn').classList.add('hidden');
 
-      // 自動聚焦
       setTimeout(() => {
         const input = document.getElementById('user-answer');
         if (input) input.focus();
       }, 100);
     }
 
-    // 檢查答案
+    // 修正後的檢查答案功能（支援多個空格）
     function checkAnswer() {
-      const input = document.getElementById('user-answer');
-      if (!input) return;
+      // 1. 抓取畫面上所有的輸入框
+      const inputs = document.querySelectorAll('.blank-input');
+      if (inputs.length === 0) return;
 
-      const userVal = input.value.trim().toLowerCase();
+      // 2. 把每個輸入框的值取出來，去除前後空白，然後用「空白鍵」串起來
+      // 例如：[ "viajaré", "llevaré" ]  變成  "viajaré llevaré"
+      const userVal = Array.from(inputs)
+        .map(input => input.value.trim())
+        .join(' ')
+        .toLowerCase();
+
+      // 3. 取得正確答案（也轉成小寫以忽略大小寫差異）
       const correctVal = currentQuestions[currentIndex].answer.trim().toLowerCase();
+
       const feedback = document.getElementById('feedback-area');
 
+      // 4. 比對
       if (userVal === correctVal) {
-        // 答對
-        feedback.innerHTML = '<span class="correct">🟢 Correct! 答對了！</span>';
+        feedback.innerHTML = '<span style="color:var(--success)">🟢 Correct! 答對了！</span>';
         score++;
         showExplanation();
       } else {
-        // 答錯
         mistakes++;
         if (mistakes >= 3) {
-          feedback.innerHTML = `<span class="wrong">❌ 錯誤三次。正確答案是：${currentQuestions[currentIndex].answer}</span>`;
+          feedback.innerHTML = `<span style="color:var(--error)">❌ 錯誤三次。答案是：${currentQuestions[currentIndex].answer}</span>`;
           showExplanation();
         } else {
-          feedback.innerHTML = '<span class="wrong">❌ Error! 再試一次</span>';
+          feedback.innerHTML = '<span style="color:var(--error)">❌ 錯誤，再試一次！</span>';
           document.getElementById('submit-btn').classList.add('hidden');
           document.getElementById('try-again-btn').classList.remove('hidden');
-          input.classList.add('wrong-anim'); // 可以加 CSS 動畫
+
+          // 讓輸入框搖晃一下或變色（選用）
+          inputs.forEach(input => input.style.borderColor = 'var(--error)');
         }
       }
     }
 
     function resetInput() {
-      const input = document.getElementById('user-answer');
-      input.value = '';
-      input.focus();
+      const inputs = document.querySelectorAll('.blank-input');
+      inputs.forEach(input => {
+        input.value = '';
+        input.style.borderColor = '#ddd'; // 恢復原本邊框顏色
+      });
+
+      // 讓游標回到第一個格子
+      if (inputs.length > 0) inputs[0].focus();
+
       document.getElementById('feedback-area').innerHTML = '';
       document.getElementById('submit-btn').classList.remove('hidden');
       document.getElementById('try-again-btn').classList.add('hidden');
@@ -446,7 +505,7 @@ Vuelva 是動詞 Volver(回來) 的現在虛擬式(Presente de Subjuntivo) 變�
     function showExplanation() {
       const q = currentQuestions[currentIndex];
       const expArea = document.getElementById('explanation-area');
-      expArea.innerHTML = `<strong>詳解：</strong><br>${q.explanation || '無詳解'}`;
+      expArea.innerHTML = `<strong>💡 詳解：</strong> ${q.explanation || '無詳解'}`;
       expArea.style.display = 'block';
 
       document.getElementById('submit-btn').classList.add('hidden');
@@ -469,12 +528,7 @@ Vuelva 是動詞 Volver(回來) 的現在虛擬式(Presente de Subjuntivo) 變�
       document.getElementById('final-score').innerText = `得分: ${score} / ${currentQuestions.length}`;
 
       const percentage = (score / currentQuestions.length) * 100;
-      let msg = "";
-      if (percentage === 100) msg = "太神啦！全部答對！🎉🎉🎉";
-      else if (percentage >= 80) msg = "很棒喔！繼續保持！✨";
-      else if (percentage >= 60) msg = "及格了，再接再厲！💪";
-      else msg = "別氣餒，多練習幾次就會了！🔥";
-
+      let msg = percentage >= 80 ? "太神啦！🎉" : (percentage >= 60 ? "及格了！💪" : "再練習一下！🔥");
       document.getElementById('final-message').innerText = msg;
     }
   </script>
